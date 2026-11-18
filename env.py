@@ -15,16 +15,18 @@ from atari_wrappers import (
 
 def make_env(env_id, idx, capture_video, run_name):
     # Pour info "ALE/Breakout-v5" a deja un frameskip de 4
-    # et repeat_action_probability=0.25
+    # et repeat_action_probability=0.25 on fixe just frameskip
     # pour les autres jeux et on garde le repeat par default
 
     def wrapper() : # On est obliger de creer une fonction et de la return sinon ça fait une erreur
+
+        frames_to_skip = 1
         
         if capture_video and idx == 0:
-            env = gym.make(env_id, render_mode="rgb_array")
+            env = gym.make(env_id, render_mode="rgb_array", frameskip=frames_to_skip)
             env = gym.wrappers.RecordVideo(env, f"videos/{run_name}")
         else:
-            env = gym.make(env_id)
+            env = gym.make(env_id, frameskip=frames_to_skip)
         env = gym.wrappers.RecordEpisodeStatistics(env)
         env = NoopResetEnv(env, noop_max=30)
         env = MaxAndSkipEnv(env, skip=4)
