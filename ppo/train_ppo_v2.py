@@ -16,6 +16,14 @@ import numpy as np
 import torch
 import torch.optim as optim
 
+# Chemins du projet
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "ppo"))
+
 from agent_ppo import PPOAgent
 from env import make_env
 

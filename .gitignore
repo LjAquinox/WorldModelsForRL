@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Environnements et fichiers temporaires
+.venv/
+venv/
+.env
+*.log
+
+# Datasets
+*.npz
+*.npy
+
+# Checkpoints des modèles
+*.pt
+*.pth
+*.ckpt
+
+# Résultats volumineux
+results/plots/
+results/videos/
+videos/

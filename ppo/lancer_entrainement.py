@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent
-ROOT = Path("/content/drive_ppo_v2/MyDrive/Breakout_PPO_V2")
+ROOT = Path("/content/drive/MyDrive/Breakout_PPO_V2")
 CHECKPOINTS = ROOT / "checkpoints"
 VIDEOS = ROOT / "videos"
 RESULTATS = ROOT / "resultats"

@@ -59,47 +59,46 @@ environ **126,51 points**.
 Il s'agit d'une mesure collectée pendant l'entraînement,
 et non d'une évaluation indépendante de la politique.
 
-### Courbe d'apprentissage
+Les courbes d'entraînement et les vidéos de démonstration
+ont été conservées séparément du dépôt Git.
 
-![Évolution des scores](../results/plots/scores_5M.png)
+## Collecte du dataset RGB Breakout
 
-### Policy loss
+Un dataset de **1 000 000 de transitions** a été collecté
+à partir de trois checkpoints de l'agent PPO :
 
-![Policy loss](../results/plots/policy_loss_5M.png)
+| Checkpoint | Transitions |
+|---|---:|
+| Initial (0 step) | 200 000 |
+| Intermédiaire (2 000 384 steps) | 300 000 |
+| Final (5 000 192 steps) | 500 000 |
 
-### Value loss
+Les observations sont enregistrées en **RGB 84 × 84 × 3**
+dans des fichiers `.npz` compressés, avec les actions,
+les récompenses et les informations de fin d'épisode.
 
-![Value loss](../results/plots/value_loss_5M.png)
+Les images sont conservées dans l'ordre chronologique.
+Les exemples d'entraînement avec quatre frames en entrée
+et une frame cible seront construits au chargement du dataset.
 
-### Divergence KL approximative
+### Scripts de collecte
 
-![KL approximative](../results/plots/approx_kl_5M.png)
+- `dataset/collect_dataset_v3_rgb.py` : collecte des transitions RGB.
+- `dataset/verify_dataset_v3_rgb.py` : vérification des segments enregistrés.
+- `dataset/run_rgb_million.py` : orchestration de la collecte d'un million
+  de transitions.
 
-Les pertes mesurent le comportement de l'optimisation
-et ne doivent pas être assimilées directement au score.
-
-## Vidéos : évolution de l'agent
-
-| Étape | Pas d'entraînement | Démonstration |
-|---|---:|---|
-| Initialisation | 0 | [Voir la vidéo](../results/videos/01_debut_0_steps.mp4) |
-| Intermédiaire | 2 000 384 | [Voir la vidéo](../results/videos/02_intermediaire_2M_steps.mp4) |
-| Finale | 5 000 192 | [Voir la vidéo](../results/videos/03_final_5M_steps.mp4) |
-
-Ces vidéos illustrent qualitativement le comportement de
-l'agent. Une comparaison statistique exige plusieurs
-épisodes d'évaluation suivant le même protocole.
+Le dataset est stocké sur Google Drive et n'est pas inclus
+dans le dépôt Git.
 
 ## Organisation du code
 
-- `agent_ppo.py` : architecture CNN Actor-Critic.
-- `train_ppo_v2.py` : algorithme et entraînement PPO.
-- `eval_ppo.py` : évaluation et enregistrement des vidéos.
-- `lancer_entrainement.py` : lancement de l'expérience.
+- `ppo/agent_ppo.py` : architecture CNN Actor-Critic.
+- `ppo/train_ppo_v2.py` : algorithme et entraînement PPO.
+- `ppo/eval_ppo.py` : évaluation et enregistrement des vidéos.
+- `ppo/lancer_entrainement.py` : lancement de l'expérience.
 - `env.py` : construction de l'environnement Atari.
 - `atari_wrappers.py` : prétraitement des observations.
-- `results/plots/` : graphiques de l'expérience.
-- `results/videos/` : démonstrations vidéo.
 
 ## Limites et prochaines étapes
 
